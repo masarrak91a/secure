@@ -1,0 +1,2446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Secure Messaging Documentation</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:Arial,sans-serif;
+background:#0b0b16;
+color:#f4f1ff;
+line-height:1.7;
+}
+
+nav{
+position:sticky;
+top:0;
+z-index:999;
+background:#121225;
+border-bottom:1px solid rgba(199,168,255,0.25);
+padding:18px;
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:12px;
+box-shadow:0 0 20px rgba(111,66,193,0.25);
+}
+
+nav a{
+text-decoration:none;
+color:#d9c5ff;
+padding:10px 18px;
+border-radius:999px;
+background:rgba(199,168,255,0.08);
+border:1px solid rgba(199,168,255,0.22);
+transition:0.3s;
+font-size:14px;
+}
+
+nav a:hover{
+background:#8f5cff;
+color:white;
+transform:translateY(-2px);
+}
+
+.container{
+max-width:1100px;
+margin:40px auto;
+padding:40px;
+background:linear-gradient(145deg,#151326,#0f1020);
+border:1px solid rgba(157,108,255,0.35);
+border-radius:24px;
+box-shadow:0 0 40px rgba(111,66,193,0.3);
+}
+
+h1{
+text-align:center;
+color:white;
+font-size:3rem;
+margin-bottom:15px;
+}
+
+.subtitle{
+text-align:center;
+color:#8ff6ff;
+margin-bottom:40px;
+font-weight:bold;
+font-size:18px;
+}
+
+.section{
+margin-bottom:35px;
+padding:28px;
+border-radius:20px;
+background:rgba(255,255,255,0.03);
+border:1px solid rgba(255,255,255,0.07);
+}
+
+h2{
+color:#c7a8ff;
+margin-bottom:18px;
+font-size:1.8rem;
+}
+
+h3{
+color:#9fe7ff;
+margin-top:20px;
+margin-bottom:10px;
+}
+
+ul{
+padding-left:24px;
+}
+
+li{
+margin:7px 0;
+}
+
+pre{
+background:#090916;
+color:#8ff6ff;
+padding:18px;
+border-radius:14px;
+overflow:auto;
+border:1px solid rgba(143,246,255,0.15);
+margin-top:16px;
+}
+
+blockquote{
+margin-top:18px;
+padding:18px;
+border-left:4px solid #8ff6ff;
+background:rgba(143,246,255,0.05);
+border-radius:12px;
+color:#ddfbff;
+}
+
+.tag{
+display:inline-block;
+padding:8px 14px;
+margin:6px;
+border-radius:999px;
+background:rgba(199,168,255,0.1);
+border:1px solid rgba(199,168,255,0.25);
+color:#e4d4ff;
+}
+
+.footer{
+text-align:center;
+margin-top:40px;
+color:#a9a1c9;
+}
+
+.coming{
+opacity:0.5;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<a href="#overview">Overview</a>
+
+<a href="#setup">Environment Setup</a>
+
+<a href="#structure">Project Structure</a>
+
+<a href="#architecture">React Architecture</a>
+
+<a href="#encryption">Encryption Logic</a>
+
+<a href="#chat-flow">Chat Flow & State</a>
+
+<a href="#ui-pages">UI Design</a>
+
+<a href="#ai">AI Prompt Engineering</a>
+  
+<a class="coming">Testing</a>
+
+<a class="coming">Final Documentation</a>
+
+</nav>
+
+<div class="container">
+
+<h1>Secure Messaging Application</h1>
+
+<div class="subtitle">
+Advanced Cyber Security and Privacy Engineering
+</div>
+
+<section class="section" id="overview">
+
+<h2>Overview</h2>
+
+<h3>Project Type</h3>
+
+<p>
+Secure Messaging Application — One-to-One Chat
+</p>
+
+<h3>Final Project Scope</h3>
+
+<p>
+The application will simulate a secure one-to-one encrypted messaging system between two users.
+</p>
+
+<p>
+The project focuses primarily on:
+</p>
+
+<ul>
+<li>Secure message encryption and decryption</li>
+<li>React architecture implementation</li>
+<li>AI-assisted software engineering workflow</li>
+<li>Prompt engineering techniques</li>
+</ul>
+
+<p>
+The project will NOT include:
+</p>
+
+<ul>
+<li>Group chats</li>
+<li>Authentication system</li>
+<li>Email verification</li>
+<li>JWT/session management</li>
+<li>Real-time socket communication</li>
+<li>Enterprise-level backend architecture</li>
+</ul>
+
+<blockquote>
+Instructor clarification:
+“One-to-one chats between two parties only is required.”
+<br><br>
+“Minimal codebase.”
+</blockquote>
+
+<h3>Core Functional Requirements</h3>
+
+<h3>Messaging</h3>
+
+<ul>
+<li>User A sends a message.</li>
+<li>User B receives the message.</li>
+</ul>
+
+<h3>Encryption</h3>
+
+<ul>
+<li>Messages are encrypted before storage/display.</li>
+<li>3DES algorithm will be used.</li>
+<li>CBC mode will be implemented.</li>
+<li>A secret key will be used.</li>
+<li>Ciphertext must be visible in the UI.</li>
+</ul>
+
+<h3>Decryption</h3>
+
+<ul>
+<li>Ciphertext is decrypted before displaying plaintext to the receiving side.</li>
+</ul>
+
+</section>
+
+<section class="section" id="setup">
+
+<h2>Environment Setup</h2>
+
+<p>
+The development environment was prepared using Next.js, Tailwind CSS,
+Node.js, and the crypto-js encryption library.
+</p>
+
+<h3>Required Technologies</h3>
+
+<span class="tag">Next.js</span>
+<span class="tag">crypto-js</span>
+<span class="tag">Node.js</span>
+<span class="tag">VS Code</span>
+<span class="tag">Git</span>
+<span class="tag">OpenAI Codex / AI Coding Tools</span>
+
+<h3>Creating the Next.js Project</h3>
+
+<pre>
+npx create-next-app@latest secure-messaging-app
+</pre>
+
+<h3>Installing the Encryption Library</h3>
+
+<pre>
+npm install crypto-js
+</pre>
+
+<h3>Running the Development Server</h3>
+
+<pre>
+npm run dev
+</pre>
+
+<pre>
+http://localhost:3000
+</pre>
+
+<p>
+The development server was successfully launched and the default Next.js page was rendered correctly.
+</p>
+
+<blockquote>
+Tailwind CSS, ESLint, and App Router architecture were enabled during the setup process.
+</blockquote>
+
+</section>
+
+<section class="section" id="structure">
+
+<h2>Project Structure</h2>
+
+<pre>
+secure-messaging-app/
+
+├── app/
+│   ├── page.jsx
+│   └── globals.css
+
+├── components/
+│   └── Chat/
+│       ├── index.jsx
+│       ├── MessageList.jsx
+│       ├── Message.jsx
+│       ├── Input.jsx
+│       ├── EncryptionBadge.jsx
+│       └── InfoPanel.jsx
+
+├── lib/
+│   └── crypto.js
+
+├── README.md
+
+└── .env.local
+</pre>
+
+<h3>Folder Responsibilities</h3>
+
+<ul>
+
+<li>
+<strong>app</strong> —
+contains the main application pages and global styles.
+</li>
+
+<li>
+<strong>components</strong> —
+contains reusable React UI components.
+</li>
+
+<li>
+<strong>lib</strong> —
+contains encryption logic and utility functions.
+</li>
+
+<li>
+<strong>README.md</strong> —
+contains project setup instructions and project explanation.
+</li>
+
+<li>
+<strong>.env.local</strong> —
+stores secret environment variables and encryption keys.
+</li>
+
+</ul>
+
+<blockquote>
+The project structure follows the instructor’s recommended clean architecture approach.
+</blockquote>
+
+</section>
+
+  
+ <section class="section" id="architecture">
+
+<h2>React Architecture</h2>
+
+<p>
+The application architecture follows the Compound Components Pattern required by the instructor.
+The project structure was organized into reusable React components inside the Chat folder.
+</p>
+
+<h3>Compound Components Structure</h3>
+
+<pre>
+&lt;Chat&gt;
+   &lt;Chat.EncryptionBadge /&gt;
+   &lt;Chat.MessageList /&gt;
+   &lt;Chat.Message /&gt;
+   &lt;Chat.Input /&gt;
+   &lt;Chat.InfoPanel /&gt;
+&lt;/Chat&gt;
+</pre>
+
+<p>
+The Chat parent component is responsible for managing and composing all sub-components together.
+</p>
+
+<h3>Creating the Chat Components</h3>
+
+<p>
+A dedicated Chat folder was created inside the components directory.
+</p>
+
+<pre>
+components/
+└── Chat/
+</pre>
+
+<p>
+Inside the Chat folder, the following React component files were created:
+</p>
+
+<pre>
+index.jsx
+MessageList.jsx
+Message.jsx
+Input.jsx
+EncryptionBadge.jsx
+InfoPanel.jsx
+</pre>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h3>1. index.jsx</h3>
+
+<p>
+The index.jsx file acts as the main Chat parent component.
+It combines all sub-components together into one secure chat interface.
+</p>
+
+<p>
+The following imports were added:
+</p>
+
+<pre>
+import MessageList from "./MessageList";
+import Input from "./Input";
+import EncryptionBadge from "./EncryptionBadge";
+import InfoPanel from "./InfoPanel";
+</pre>
+
+<p>
+Then the parent layout was created:
+</p>
+
+<pre>
+export default function Chat() {
+  return (
+
+    &lt;div&gt;
+
+      &lt;h1&gt;Secure Chat&lt;/h1&gt;
+
+      &lt;EncryptionBadge /&gt;
+
+      &lt;MessageList /&gt;
+
+      &lt;Input /&gt;
+
+      &lt;InfoPanel /&gt;
+
+    &lt;/div&gt;
+
+  );
+}
+</pre>
+
+<p>
+This component became the main composition layer for the application.
+</p>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h3>2. MessageList.jsx</h3>
+
+<p>
+The MessageList component is responsible for rendering the message container area.
+</p>
+
+<p>
+Initial placeholder implementation:
+</p>
+
+<pre>
+export default function MessageList() {
+
+  return (
+
+    &lt;div&gt;
+      Message List
+    &lt;/div&gt;
+
+  );
+
+}
+</pre>
+
+<p>
+This component will later render encrypted and decrypted chat messages dynamically.
+</p>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h3>3. Message.jsx</h3>
+
+<p>
+The Message component represents a single chat message item.
+</p>
+
+<p>
+Initial placeholder implementation:
+</p>
+
+<pre>
+export default function Message() {
+
+  return (
+
+    &lt;div&gt;
+      Single Message
+    &lt;/div&gt;
+
+  );
+
+}
+</pre>
+
+<p>
+This component will later display plaintext, ciphertext, sender identity, and timestamps.
+</p>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h3>4. Input.jsx</h3>
+
+<p>
+The Input component handles message input and sending functionality.
+</p>
+
+<p>
+Initial placeholder implementation:
+</p>
+
+<pre>
+export default function Input() {
+
+  return (
+
+    &lt;div&gt;
+      Input Area
+    &lt;/div&gt;
+
+  );
+
+}
+</pre>
+
+<p>
+This component will later include text input state management and encryption triggers.
+</p>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h3>5. EncryptionBadge.jsx</h3>
+
+<p>
+The EncryptionBadge component displays encryption information and active encryption mode.
+</p>
+
+<p>
+Initial placeholder implementation:
+</p>
+
+<pre>
+export default function EncryptionBadge() {
+
+  return (
+
+    &lt;div&gt;
+      3DES-CBC ACTIVE
+    &lt;/div&gt;
+
+  );
+
+}
+</pre>
+
+<p>
+This visual component helps demonstrate that encryption is currently enabled inside the application.
+</p>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h3>6. InfoPanel.jsx</h3>
+
+<p>
+The InfoPanel component provides additional encryption and AI workflow information.
+</p>
+
+<p>
+Initial placeholder implementation:
+</p>
+
+<pre>
+export default function InfoPanel() {
+
+  return (
+
+    &lt;div&gt;
+      Encryption Information
+    &lt;/div&gt;
+
+  );
+
+}
+</pre>
+
+<p>
+This component will later contain encryption explanations, algorithm details, and AI workflow summaries.
+</p>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h3>Connecting the Chat Application to Next.js</h3>
+
+<p>
+The default Next.js template page was replaced with the Chat application architecture.
+</p>
+
+<p>
+Inside:
+</p>
+
+<pre>
+app/page.js
+</pre>
+
+<p>The Chat component was imported and rendered:
+</p>
+
+<pre>
+import Chat from "../components/Chat";
+
+export default function Home() {
+
+  return (
+
+    &lt;div&gt;
+      &lt;Chat /&gt;
+    &lt;/div&gt;
+
+  );
+
+}
+</pre>
+
+<p>
+This step replaced the default Next.js starter page with the custom secure messaging application structure.
+</p>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h3>Architecture Verification</h3>
+
+<ul>
+
+<li>All React components rendered successfully inside localhost.</li>
+
+<li>The default Next.js template was removed successfully.</li>
+
+<li>The Chat parent component architecture was connected correctly.</li>
+
+<li>Component imports and rendering were verified without major structural errors.</li>
+
+<li>The project is now prepared for state management and encryption logic implementation.</li>
+
+</ul>
+
+<blockquote>
+This phase completed the initial React architecture setup required before implementing secure messaging functionality and encryption workflows.
+</blockquote>
+
+</section> 
+  
+  
+<section class="section" id="encryption">
+
+<h2>Encryption Logic</h2>
+  
+<blockquote>
+This phase was implemented using the Chain of Thought (CoT) AI prompting technique
+to analyze the encryption architecture step-by-step before implementation and then proceed the code.
+</blockquote>
+
+<h3>Overview</h3>
+
+<p>
+The secure messaging application uses the Triple DES (3DES) symmetric encryption algorithm
+to protect messages before they are displayed or transferred between users.
+</p>
+
+<p>
+The encryption workflow was designed to simulate a secure communication process between two parties
+while clearly demonstrating ciphertext generation and decryption inside the application interface.
+</p>
+
+<blockquote>
+The main objective of this phase is to demonstrate how plaintext messages are transformed into encrypted ciphertext using 3DES-CBC encryption and then restored back into readable plaintext.
+</blockquote>
+
+<h3>Selected Encryption Algorithm</h3>
+
+<p>
+The selected algorithm for this project is Triple DES (3DES).
+</p>
+
+<p>
+3DES is a symmetric encryption algorithm that applies the DES encryption process three times
+using multiple key operations to improve security compared to the original DES algorithm.
+</p>
+
+<ul>
+<li>Encryption Type: Symmetric Encryption</li>
+<li>Algorithm Used: Triple DES (3DES)</li>
+<li>Encryption Mode: CBC (Cipher Block Chaining)</li>
+<li>Padding Scheme: PKCS7</li>
+<li>Implementation Library: crypto-js</li>
+</ul>
+
+<h3>Why 3DES Was Selected</h3>
+
+<ul>
+<li>Supported directly by the crypto-js library.</li>
+<li>Suitable for demonstrating block cipher encryption concepts.</li>
+<li>Provides a clear academic example of symmetric encryption workflows.</li>
+<li>Matches the assignment requirement for implementing a real encryption algorithm.</li>
+</ul>
+
+<h3>Symmetric Encryption Concept</h3>
+
+<p>
+3DES is a symmetric encryption algorithm, meaning that the same secret key is used for both encryption and decryption.
+</p>
+
+<p>
+If the sender encrypts the message using a specific key, the recipient must use the same key to decrypt and restore the original plaintext.
+</p>
+
+<pre>
+encrypt(message, key) → ciphertext
+
+decrypt(ciphertext, key) → plaintext
+</pre>
+
+<h3>CBC Mode (Cipher Block Chaining)</h3>
+
+<p>
+CBC mode was selected as the encryption mode for this project.
+</p>
+
+<p>
+In CBC mode, each encrypted block depends on the previous encrypted block.
+This chaining mechanism increases security and prevents identical plaintext messages from producing identical ciphertext outputs.
+</p>
+
+<p>
+Without CBC mode, identical messages encrypted using the same key could generate identical ciphertext patterns.
+</p>
+
+<pre>
+Same Plaintext + Same Key + Different IV
+↓
+Different Ciphertext Output
+</pre>
+
+<h3>Initialization Vector (IV)</h3>
+
+<p>
+An Initialization Vector (IV) is required when using CBC mode.
+</p>
+
+<p>
+The IV is a randomly generated value that is used during encryption to ensure that the same plaintext message produces different ciphertext each time it is encrypted.
+</p>
+
+<p>
+The IV itself is not secret, but it must be unique and randomly generated for every encryption operation.
+</p>
+
+<pre>
+Message: "Hello Bob"
+
+Encryption Attempt #1
+↓
+Ciphertext: X82A91...
+
+Encryption Attempt #2
+↓
+Ciphertext: P19KQ7...
+</pre>
+
+<p>
+The difference in ciphertext is caused by the random IV generation process.
+</p>
+
+<h3>PKCS7 Padding</h3>
+
+<p>
+3DES operates using fixed-size data blocks.
+</p>
+
+<p>
+If the plaintext message length does not perfectly match the required block size,
+padding must be added before encryption.
+</p>
+
+<p>
+PKCS7 padding automatically fills the remaining bytes inside the final block.
+After decryption, the padding is removed automatically.
+</p>
+
+<h3>Secure Message Flow</h3>
+
+<p>
+The application simulates a secure communication process between two users:
+Alice and Bob.
+</p>
+
+<pre>
+Alice writes plaintext
+↓
+encryptMessage()
+↓
+3DES-CBC Encryption
+↓
+Ciphertext Generated
+↓
+Ciphertext Displayed In UI
+↓
+decryptMessage()
+↓
+Bob Reads Plaintext
+</pre>
+
+<h3>Sequence Diagram</h3>
+
+<pre>
+┌──────────┐
+│  Alice   │
+└────┬─────┘
+     │
+     │ Plaintext Message
+     ▼
+┌────────────────────┐
+│   encryptMessage   │
+│   (crypto.js)      │
+└────┬───────────────┘
+     │
+     │ 3DES-CBC Encryption
+     ▼
+┌────────────────────┐
+│    Ciphertext      │
+│  U2FsdGVkX1...     │
+└────┬───────────────┘
+     │
+     │ Display Encrypted Data
+     ▼
+┌────────────────────┐
+│   decryptMessage   │
+│    (crypto.js)     │
+└────┬───────────────┘
+     │
+     │ 3DES-CBC Decryption
+     ▼
+┌──────────┐
+│   Bob    │
+└──────────┘
+</pre>
+
+<h3>Environment Variables</h3>
+
+<p>
+The encryption key is stored inside a dedicated environment variable file:
+</p>
+
+<pre>
+.env.local
+</pre>
+
+<p>
+The application stores the encryption key using:
+</p>
+
+<pre>
+ENCRYPTION_KEY=my_super_secret_key
+</pre>
+
+<p>
+Inside the encryption module, the key is accessed using:
+</p>
+
+<pre>
+process.env.ENCRYPTION_KEY
+</pre>
+
+<p>
+This approach avoids hardcoding sensitive keys directly inside React UI components.
+</p>
+
+<h3>Why Environment Variables Were Used</h3>
+
+<ul>
+<li>Improves security practices.</li>
+<li>Avoids exposing encryption secrets directly inside source code.</li>
+<li>Separates configuration from implementation logic.</li>
+<li>Matches standard cybersecurity engineering workflows.</li>
+</ul>
+
+<h3>Encryption Module Architecture</h3>
+
+<p>
+A dedicated encryption utility module was created:
+</p>
+
+<pre>
+lib/crypto.js
+</pre>
+
+<p>
+The purpose of this module is to isolate all cryptographic operations from the user interface layer.
+</p>
+
+<p>
+React UI components should not directly manage:
+</p>
+
+<ul>
+<li>Encryption algorithms</li>
+<li>IV generation</li>
+<li>CBC configuration</li>
+<li>Padding operations</li>
+<li>Base64 parsing</li>
+<li>Key management</li>
+</ul>
+
+<p>
+Instead, UI components simply call reusable helper functions:
+</p>
+
+<pre>
+encryptMessage()
+
+decryptMessage()
+</pre>
+
+<h3>Why Encryption Was Separated From The UI</h3>
+
+<ul>
+<li>Creates cleaner React components.</li>
+<li>Improves maintainability.</li>
+<li>Centralizes cryptographic logic.</li>
+<li>Reduces accidental security mistakes.</li>
+<li>Makes testing and debugging easier.</li>
+</ul>
+
+<h3>Code Structure Overview</h3>
+
+<p>
+The generated crypto.js file contains multiple helper functions responsible for managing the encryption lifecycle.
+</p>
+
+<ul>
+<li><strong>getEncryptionKey()</strong> → loads the secret key from environment variables.</li>
+
+<li><strong>generateIv()</strong> → creates a random IV for every encryption operation.</li>
+
+<li><strong>encryptMessage()</strong> → converts plaintext into encrypted ciphertext.</li>
+
+<li><strong>decryptMessage()</strong> → restores ciphertext back into readable plaintext.</li>
+</ul>
+
+<h3>Encryption Scenario Example</h3>
+
+<pre>
+Plaintext:
+"Hello Bob"
+
+↓ encryptMessage()
+
+Ciphertext:
+"U2FsdGVkX1+ab39K91..."
+
+↓ decryptMessage()
+
+Recovered Plaintext:
+"Hello Bob"
+</pre>
+
+<h3>Expected Application Behavior</h3>
+
+<ul>
+<li>User types a plaintext message.</li>
+<li>The message is encrypted before display.</li>
+<li>The encrypted ciphertext is visible inside the interface.</li>
+<li>The ciphertext can later be decrypted correctly.</li>
+<li>The original plaintext is restored for the recipient view.</li>
+</ul>
+
+<blockquote>
+The final encryption workflow demonstrates a complete secure messaging lifecycle using 3DES-CBC encryption with reusable React-compatible utility functions.
+</blockquote>
+
+</section>
+ 
+
+  
+<section class="section" id="chat-flow">
+
+<h2>Chat Flow & State</h2>
+
+<blockquote>
+This phase implements the real message lifecycle required by the assignment:
+typing a message, encrypting it, displaying ciphertext, decrypting it, and showing the restored plaintext to the recipient.
+</blockquote>
+
+<h3>Overview</h3>
+
+<p>
+After completing the encryption module, the next step was to connect the cryptographic functions to the React chat interface.
+This phase focuses on how messages move through the application using React state.
+</p>
+
+<p>
+The goal was to create a minimal one-to-one secure chat simulation where a user can type a message, send it, see the encrypted ciphertext,
+and also see the recipient-side decrypted plaintext.
+</p>
+
+<h3>Secure Message Lifecycle</h3>
+
+<pre>
+User types plaintext
+↓
+React state stores the input value
+↓
+User clicks Send
+↓
+handleSendMessage() runs
+↓
+encryptMessage() encrypts the plaintext
+↓
+Ciphertext and IV are stored in message state
+↓
+decryptMessage() restores plaintext for recipient display
+↓
+MessageList renders the result
+</pre>
+
+<h3>React State Architecture</h3>
+
+<p>
+The main chat state is managed inside the Chat parent component because it coordinates the child components.
+This keeps the message lifecycle centralized and avoids scattering encryption-related logic across multiple UI components.
+</p>
+
+<ul>
+<li>
+<strong>messages</strong> —
+stores the sent messages, including original plaintext, encrypted ciphertext, IV, and decrypted plaintext.
+</li>
+
+<li>
+<strong>draftMessage</strong> —
+stores the current text typed by the user before sending.
+</li>
+
+<li>
+<strong>showCiphertext</strong> —
+controls whether the encrypted ciphertext is displayed in the UI for demonstration purposes.
+</li>
+
+<li>
+<strong>isEncrypting</strong> —
+tracks whether an encryption/decryption operation is running.
+</li>
+
+<li>
+<strong>error</strong> —
+stores any encryption or decryption error, such as missing key configuration.
+</li>
+</ul>
+
+<h3>Message Object Shape</h3>
+
+<p>
+Each message is stored as an object containing both the readable and encrypted forms of the message.
+This makes it easy to demonstrate that encryption and decryption are actually happening.
+</p>
+
+<pre>
+{
+  id: string,
+  sender: "You",
+  recipient: "Recipient",
+  originalPlaintext: "hello world",
+  ciphertext: "T+GS66z4pXA/nOFY8ebjZw==",
+  iv: "...",
+  decryptedPlaintext: "hello world",
+  createdAt: string
+}
+</pre>
+
+<h3>Send Message Flow</h3>
+
+<p>
+When the user clicks the Send button, the application executes a controlled message lifecycle.
+</p>
+
+<ol style="padding-left:24px;">
+<li>The input value is read from <code>draftMessage</code>.</li>
+<li>The app checks that the message is not empty.</li>
+<li><code>encryptMessage()</code> is called to encrypt the plaintext.</li>
+<li>The encrypted result returns ciphertext and IV.</li>
+<li><code>decryptMessage()</code> is called to restore the recipient plaintext.</li>
+<li>A new message object is created.</li>
+<li>The message object is added to <code>messages</code> state.</li>
+<li>The input field is cleared.</li>
+<li>The UI re-renders the message list.</li>
+</ol>
+
+<h3>Component Responsibilities</h3>
+
+<ul>
+<li>
+<strong>components/Chat/index.jsx</strong> —
+acts as the main state owner and contains the send message logic.
+</li>
+
+<li>
+<strong>Input.jsx</strong> —
+renders the message input field and Send button. It receives values and callbacks through props.
+</li>
+
+<li>
+<strong>MessageList.jsx</strong> —
+receives the messages array and renders the list of message components.
+</li>
+
+<li>
+<strong>Message.jsx</strong> —
+renders the original plaintext, encrypted ciphertext, and recipient decrypted plaintext.
+</li>
+
+<li>
+<strong>EncryptionBadge.jsx</strong> —
+displays the active encryption status and algorithm label.
+</li>
+</ul>
+
+<h3>Displayed Output</h3>
+
+<p>
+The UI was enhanced to show three important parts of the secure message lifecycle:
+</p>
+
+<ul>
+<li><strong>Original Plaintext</strong> — the message typed by the sender.</li>
+<li><strong>Encrypted Ciphertext</strong> — the encrypted output generated by 3DES-CBC.</li>
+<li><strong>Recipient Decrypted Plaintext</strong> — the restored message after decryption.</li>
+</ul>
+
+<pre>
+Original Plaintext
+hello world
+
+Encrypted Ciphertext
+T+GS66z4pXA/nOFY8ebjZw==
+
+Recipient Decrypted Plaintext
+hello world
+</pre>
+
+<h3>Sequence Diagram</h3>
+
+<pre>
+┌──────────────┐
+│    Sender    │
+└──────┬───────┘
+       │ types plaintext
+       ▼
+┌──────────────────────┐
+│ React draftMessage   │
+└──────┬───────────────┘
+       │ clicks Send
+       ▼
+┌──────────────────────┐
+│ handleSendMessage()  │
+└──────┬───────────────┘
+       │ calls encryptMessage()
+       ▼
+┌──────────────────────┐
+│ 3DES-CBC Encryption  │
+└──────┬───────────────┘
+       │ returns ciphertext + IV
+       ▼
+┌──────────────────────┐
+│ messages state       │
+└──────┬───────────────┘
+       │ calls decryptMessage()
+       ▼
+┌──────────────────────┐
+│ Recipient Plaintext  │
+└──────┬───────────────┘
+       │ rendered in UI
+       ▼
+┌──────────────┐
+│  Recipient   │
+└──────────────┘
+</pre>
+
+<h3>Validation</h3>
+
+<p>
+After implementing the chat flow, the application was tested in the browser using <code>npm run dev</code>.
+The user was able to type messages, send them, view ciphertext, and verify that the decrypted plaintext matched the original message.
+</p>
+
+<p>
+Codex also verified the implementation using:
+</p>
+
+<pre>
+npm run lint
+npm run build
+</pre>
+
+<blockquote>
+This phase completed the functional secure messaging lifecycle required by the assignment.
+</blockquote>
+
+</section>
+
+<section class="section" id="ui-pages">
+
+<h2>UI Pages</h2>
+
+<blockquote>
+After completing the encryption logic and secure chat flow implementation, the project entered the UI enhancement phase.
+The objective of this phase was to transform the application from a functional prototype into a presentation-ready secure communication dashboard.
+</blockquote>
+
+<h3>UI Design Philosophy</h3>
+
+<p>
+The interface was designed using a cyber-security inspired visual style.
+A dark neon dashboard theme was selected to visually reinforce the concepts of encrypted communication, secure transmission, and cryptographic processing.
+</p>
+
+<p>
+The UI was intentionally designed to make the encryption lifecycle visible and educational instead of hiding the cryptographic process behind a standard chat interface.
+</p>
+
+<ul>
+<li>Dark dashboard layout</li>
+<li>Neon accent colors</li>
+<li>Glowing encryption indicators</li>
+<li>Plaintext and ciphertext separation</li>
+<li>Educational encryption visualization</li>
+<li>Interactive encryption information panel</li>
+</ul>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h3>Secure Channel Setup Screen</h3>
+
+<p>
+Before entering the secure chat interface, the application presents a setup screen that simulates establishing a secure communication channel between two users.
+</p>
+
+<p>
+The setup screen allows the user to:
+</p>
+
+<ul>
+<li>Enter sender name</li>
+<li>Enter recipient name</li>
+<li>Initialize a secure communication session</li>
+<li>View active encryption status</li>
+</ul>
+
+<p>
+The setup screen improves realism and makes the application workflow closer to a real secure communication environment.
+</p>
+
+<h3>Sender and Recipient Identification</h3>
+
+<p>
+Additional React states were introduced during the UI phase to support sender and recipient simulation.
+</p>
+
+<pre>
+senderName
+recipientName
+currentUser
+</pre>
+
+<p>
+These states allow the interface to display realistic communication flow such as:
+</p>
+
+<pre>
+Alice → Bob
+</pre>
+
+<p>
+instead of generic labels such as “You” and “Recipient”.
+</p>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h3>Secure Chat Interface</h3>
+
+<p>
+The secure chat screen acts as the main encrypted communication workspace.
+The interface was redesigned into a dashboard-style layout containing message cards, encryption indicators, input controls, and information panels.
+</p>
+
+<p>
+Each message is displayed inside a structured card divided into three sections:
+</p>
+
+<ul>
+<li>Original Plaintext</li>
+<li>Encrypted Ciphertext</li>
+<li>Recipient Decrypted Plaintext</li>
+</ul>
+
+<p>
+This structure makes the secure messaging lifecycle visually understandable during demonstrations.
+</p>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h3>Message.jsx Component</h3>
+
+<p>
+The <code>Message.jsx</code> component is responsible for rendering the complete encryption lifecycle for each message.
+</p>
+
+<p>
+The component displays:
+</p>
+
+<ul>
+<li>Sender and recipient names</li>
+<li>Message timestamp</li>
+<li>Original plaintext</li>
+<li>Encrypted ciphertext</li>
+<li>Recipient decrypted plaintext</li>
+</ul>
+
+<h4>Plaintext Section</h4>
+
+<p>
+The plaintext section displays the original readable message before encryption.
+</p>
+
+<h4>Ciphertext Section</h4>
+
+<p>
+The ciphertext section visually highlights the encrypted payload generated by 3DES-CBC encryption.
+</p>
+
+<p>
+A monospace font and dark highlighted container were used to visually distinguish encrypted data from normal readable text.
+</p>
+
+<p>
+The ciphertext section is conditionally rendered using:
+</p>
+
+<pre>
+showCiphertext
+</pre>
+
+<p>
+This allows encrypted data visibility to be toggled for demonstration purposes.
+</p>
+
+<h4>Recipient Decrypted Plaintext Section</h4>
+
+<p>
+The final message section displays the restored plaintext generated after decrypting the ciphertext using:
+</p>
+
+<pre>
+decryptMessage()
+</pre>
+
+<p>
+A green highlighted section was used to visually indicate successful decryption.
+</p>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h3>Input.jsx Component</h3>
+
+<p>
+The <code>Input.jsx</code> component handles user interaction for composing secure messages.
+</p>
+
+<p>
+The component includes:
+</p>
+
+<ul>
+<li>Controlled plaintext input field</li>
+<li>Current user indicator</li>
+<li>Encrypt & Send button</li>
+</ul>
+
+<p>
+The input field is connected to React state through:
+</p>
+
+<pre>
+value
+onChange()
+</pre>
+
+<p>
+The Send button triggers:
+</p>
+
+<pre>
+onSendMessage()
+</pre>
+
+<p>
+which starts the encryption lifecycle and message transmission flow.
+</p>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h3>EncryptionBadge.jsx Component</h3>
+
+<p>
+The <code>EncryptionBadge.jsx</code> component visually displays the active encryption configuration used by the application.
+</p>
+
+<p>
+The badge includes:
+</p>
+
+<ul>
+<li>Encryption algorithm label</li>
+<li>Current encryption status</li>
+<li>Glowing activity indicator</li>
+</ul>
+
+<p>
+The component dynamically displays:
+</p>
+
+<pre>
+3DES-CBC / Active
+</pre>
+
+<p>
+to reinforce that secure encryption is currently enabled.
+</p>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h3>InfoPanel.jsx Component</h3>
+
+<p>
+The <code>InfoPanel.jsx</code> component acts as an educational encryption telemetry panel.
+</p>
+
+<p>
+The panel displays:
+</p>
+
+<ul>
+<li>Sender name</li>
+<li>Recipient name</li>
+<li>Encryption algorithm</li>
+<li>Encrypted message count</li>
+<li>Encryption details</li>
+<li>AI prompting techniques used</li>
+</ul>
+
+<h4>Expandable Encryption Details</h4>
+
+<p>
+The component includes an expandable information section controlled using:
+</p>
+
+<pre>
+detailsOpen
+</pre>
+
+<p>
+The user can click:
+</p>
+
+<pre>
+View Encryption Details
+</pre>
+
+<p>
+to display additional cryptographic information including:
+</p>
+
+<ul>
+<li>3DES algorithm</li>
+<li>CBC mode</li>
+<li>IV usage</li>
+<li>PKCS7 padding</li>
+<li>Ciphertext visibility explanation</li>
+</ul>
+
+<p>
+This panel transforms the application into both a functional secure messaging tool and an educational cryptography demonstration platform.
+</p>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h3>Theme System</h3>
+
+<p>
+The application includes a dynamic UI theme system based on CSS variables.
+</p>
+
+<p>
+Theme colors are controlled using variables such as:
+</p>
+
+<pre>
+--accent-primary
+--accent-secondary
+--accent-glow
+--accent-soft
+</pre>
+
+<p>
+The theme system allows multiple cyber-security inspired color palettes without modifying the encryption logic itself.
+</p>
+
+<p>
+Theme customization only affects presentation and visual styling.
+The cryptographic workflow remains unchanged.
+</p>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h3>Switch User Functionality</h3>
+
+<p>
+The interface includes a user switching mechanism that allows communication roles to alternate between sender and recipient.
+</p>
+
+<p>
+The functionality is controlled using:
+</p>
+
+<pre>
+currentUser
+</pre>
+
+<p>
+This improves realism and helps demonstrate message direction during secure communication simulation.
+</p>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h3>Visual Styling Enhancements</h3>
+
+<p>
+Several UI enhancements were implemented to improve readability and presentation quality:
+</p>
+
+<ul>
+<li>Rounded message cards</li>
+<li>Glowing neon borders</li>
+<li>Blurred dashboard backgrounds</li>
+<li>Responsive spacing</li>
+<li>Hover transitions</li>
+<li>Shadow effects</li>
+<li>Monospace encrypted text blocks</li>
+<li>Cyber-security visual hierarchy</li>
+</ul>
+
+<p>
+These enhancements improve the visual clarity of the encryption lifecycle while maintaining a minimal and organized interface structure.
+</p>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h3>UI Interaction Flow</h3>
+
+<pre>
+User enters plaintext
+↓
+Encrypt & Send button clicked
+↓
+handleSendMessage() triggered
+↓
+Ciphertext generated
+↓
+Message card rendered
+↓
+Recipient plaintext restored
+↓
+User opens encryption details panel
+↓
+Encryption telemetry displayed
+</pre>
+
+<blockquote>
+The UI phase successfully transformed the secure messaging prototype into an interactive cyber-security communication dashboard while preserving the original encryption architecture and React message lifecycle.
+</blockquote>
+
+</section>
+  
+  
+ <section class="section" id="ai">
+
+<h2>AI Prompt Engineering</h2>
+
+<p>
+This section documents how AI coding assistance was used during the development of the secure messaging application.
+The goal was not to copy code blindly, but to use AI as an engineering assistant for reasoning, implementation, review, and refinement.
+</p>
+
+<blockquote>
+The first documented AI technique used in this project was Chain of Thought (CoT) prompting during the Encryption Logic phase.
+</blockquote>
+
+<h3>1. Chain of Thought (CoT) Prompting</h3>
+
+<h3>Definition</h3>
+
+<p>
+Chain of Thought prompting is an AI prompting technique where the model is asked to reason step by step before producing a final answer or implementation.
+Instead of directly requesting code, the AI is first asked to explain the logic, architecture, and decision-making process.
+</p>
+
+<h3>Why CoT Was Used</h3>
+
+<p>
+CoT was used during the Encryption Logic phase because encryption requires careful reasoning before implementation.
+The application needed to correctly handle 3DES encryption, CBC mode, IV generation, environment variables, ciphertext display, and decryption.
+</p>
+
+<ul>
+<li>To understand the encryption workflow before coding.</li>
+<li>To separate cryptographic logic from UI components.</li>
+<li>To reason about plaintext, ciphertext, IV, and key handling.</li>
+<li>To review the design before asking Codex to generate the implementation.</li>
+</ul>
+
+<h3>Educational Resource</h3>
+
+<p>
+A useful reference for advanced prompting techniques:
+</p>
+
+<pre>
+https://www.promptingguide.ai/techniques/cot
+</pre>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h3>Iteration 1 — Basic CoT Prompt</h3>
+
+<p>
+The first prompt was intentionally simple. Its purpose was to get a general reasoning explanation before implementation.
+</p>
+
+<pre>
+Think step by step.
+
+I am building a secure messaging application using Next.js and crypto-js.
+
+Explain how 3DES encryption should work inside the application before writing code.
+
+Do not generate code yet.
+Only explain the reasoning step by step.
+</pre>
+
+<h3>AI Response Summary — Iteration 1</h3>
+
+<p>
+The AI response explained the high-level encryption concept. It described the difference between server-side encryption and end-to-end encryption,
+explained that 3DES is a legacy symmetric encryption algorithm, and clarified the need for a key, IV, and ciphertext.
+</p>
+
+<p>
+The response also explained that messages should be encrypted before being saved or displayed, and decrypted only when the recipient needs to read them.
+</p>
+
+<blockquote>
+"3DES is a symmetric encryption algorithm."
+</blockquote>
+
+<blockquote>
+"Use a random IV for every message."
+</blockquote>
+
+<h3>Review of Iteration 1</h3>
+
+<ul>
+<li>The response was useful for understanding the general security concept.</li>
+<li>It explained plaintext, ciphertext, IV, and key handling.</li>
+<li>However, it was still too general for direct implementation.</li>
+<li>It did not focus enough on the actual <code>lib/crypto.js</code> file structure.</li>
+<li>It needed more project-specific constraints.</li>
+</ul>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h3>Iteration 2 — Refined CoT Prompt</h3>
+
+<p>
+After reviewing the first response, the prompt was refined to include the exact project requirements and the expected architecture.
+</p>
+
+<pre>
+Think step by step.
+
+I am building a secure messaging application using Next.js and crypto-js.
+
+Before writing any code, explain the reasoning and architecture for the crypto.js file.
+
+The application must:
+- allow a user to type and send a message
+- encrypt the message using 3DES-CBC before displaying it
+- show the ciphertext in the UI
+- decrypt the message and display plaintext to the recipient
+- use ENCRYPTION_KEY from .env.local
+
+Explain:
+- how plaintext becomes ciphertext
+- how ciphertext becomes plaintext again
+- where encryptMessage() and decryptMessage() should be placed
+- why encryption logic should be separated from UI components
+- how process.env.ENCRYPTION_KEY should be used
+- what the UI components will call later
+
+Do not generate code yet.
+Only explain the reasoning before implementation.
+</pre>
+
+<h3>AI Response Summary — Iteration 2</h3>
+
+<p>
+The refined response was more implementation-oriented. It explained that <code>lib/crypto.js</code> should act as a focused crypto utility layer.
+It described how plaintext should be passed into <code>encryptMessage()</code>, converted into ciphertext using 3DES-CBC, and later restored using
+<code>decryptMessage()</code>.
+</p>
+
+<p>
+The response also clarified that the UI should not directly handle CryptoJS internals, IV generation, CBC mode, or key management.
+Instead, UI components should call clean reusable functions from the crypto module.
+</p>
+
+<blockquote>
+"The UI should not know the details of 3DES, CBC mode, keys, IVs, or CryptoJS internals."
+</blockquote>
+
+<blockquote>
+"The encryption key should come from .env.local."
+</blockquote>
+
+<h3>What Improved After Refinement</h3>
+
+<ul>
+<li>The explanation became specific to <code>crypto.js</code>.</li>
+<li>The role of <code>encryptMessage()</code> and <code>decryptMessage()</code> became clearer.</li>
+<li>The separation between UI and encryption logic became more explicit.</li>
+<li>The response explained how <code>process.env.ENCRYPTION_KEY</code> should be used.</li>
+<li>The final reasoning was suitable before proceeding to code generation.</li>
+</ul>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h3>Proceeding With Implementation</h3>
+
+<p>
+After reviewing the reasoning from the refined prompt, Codex was asked to proceed with the actual implementation.
+</p>
+
+<pre>
+Proceed with implementation.
+
+Generate the complete lib/crypto.js file using crypto-js with:
+- 3DES encryption
+- CBC mode
+- PKCS7 padding
+- encryptMessage()
+- decryptMessage()
+
+Requirements:
+- use process.env.ENCRYPTION_KEY
+- generate a random IV for each message
+- return ciphertext and IV
+- clean reusable functions
+- minimal and readable implementation
+- suitable for integration with React chat components
+</pre>
+
+<h3>AI-Generated Implementation Result</h3>
+
+<p>
+Codex generated the <code>lib/crypto.js</code> implementation. The generated module included reusable encryption and decryption helper functions.
+</p>
+
+<ul>
+<li><code>encryptMessage()</code> for converting plaintext into ciphertext.</li>
+<li><code>decryptMessage()</code> for restoring ciphertext back into plaintext.</li>
+<li>Random IV generation for each encrypted message.</li>
+<li>3DES-CBC configuration using <code>crypto-js</code>.</li>
+<li>PKCS7 padding.</li>
+<li>Environment variable key access using <code>process.env.ENCRYPTION_KEY</code>.</li>
+</ul>
+
+<h3>Validation</h3>
+
+<p>
+After generating the implementation, Codex suggested running a linting command to validate the code:
+</p>
+
+<pre>
+npm run lint
+</pre>
+
+<p>
+The linting check passed successfully, confirming that the generated encryption module did not contain immediate syntax or linting errors.
+</p>
+
+<h3>What Was Accepted</h3>
+
+<ul>
+<li>The separation of encryption logic into <code>lib/crypto.js</code>.</li>
+<li>The use of reusable functions instead of placing CryptoJS calls inside UI components.</li>
+<li>The use of a random IV for each message.</li>
+<li>The use of 3DES-CBC and PKCS7 padding.</li>
+<li>The use of <code>process.env.ENCRYPTION_KEY</code>.</li>
+</ul>
+
+<h3>What Was Modified or Planned for Later</h3>
+
+<ul>
+<li>The generated code will be integrated later with the chat state and message flow.</li>
+<li>The UI will call the encryption functions through message handlers.</li>
+<li>The ciphertext will be displayed clearly inside the chat interface.</li>
+<li>Further adjustments may be made after connecting the encryption logic to the React components.</li>
+</ul>
+
+<h3>Usefulness Evaluation</h3>
+
+<p>
+The Chain of Thought technique was highly useful in this phase because it forced the AI to explain the architecture before generating code.
+This made it easier to review the logic, identify missing constraints, refine the prompt, and generate a more relevant implementation.
+</p>
+
+<blockquote>
+CoT helped transform the encryption task from a direct code-generation request into a reviewed engineering process:
+reasoning → refinement → implementation → validation.
+</blockquote>
+
+ <hr style="margin:40px 0; opacity:0.2;">
+
+<h3>2. Prompt Chaining</h3>
+
+<blockquote>
+This phase documents how Prompt Chaining was used to incrementally build the secure chat flow instead of requesting the entire implementation in a single AI prompt.
+</blockquote>
+
+<h4>Definition</h4>
+
+<p>
+Prompt Chaining is an AI prompting technique where a large problem is divided into multiple connected prompts.
+Each prompt builds on the output of the previous step.
+</p>
+
+<p>
+Instead of generating the full application immediately, the secure messaging system was developed gradually through multiple linked prompts:
+</p>
+
+<pre>
+State Planning
+↓
+Message Lifecycle Design
+↓
+Implementation Generation
+↓
+Recipient Flow Enhancement
+</pre>
+
+<h4>Why Prompt Chaining Was Used</h4>
+
+<ul>
+<li>To reduce implementation errors.</li>
+<li>To keep the application architecture organized.</li>
+<li>To review AI reasoning between implementation stages.</li>
+<li>To incrementally connect encryption logic with the React UI.</li>
+<li>To maintain control over the assignment scope.</li>
+</ul>
+
+<h4>Educational Resource</h4>
+
+<pre>
+https://www.promptingguide.ai/techniques/prompt_chaining
+</pre>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h4>Chain Link 1 — React State Planning</h4>
+
+<p>
+The first chain focused on identifying the React states required for the secure chat lifecycle.
+</p>
+
+<h5>Initial Prompt</h5>
+
+<pre>
+Identify the React states needed for the secure chat flow in a Next.js secure messaging application.
+
+The application already contains:
+- encryptMessage()
+- decryptMessage()
+
+The application must:
+- allow typing messages
+- encrypt plaintext
+- display ciphertext
+- decrypt messages
+- display plaintext again
+
+Do not generate the full application.
+
+Only explain the required React states and what each state should store.
+</pre>
+
+<h5>Initial AI Response Summary</h5>
+
+<p>
+The AI identified several useful React states, including:
+</p>
+
+<ul>
+<li><code>messages</code></li>
+<li><code>draftMessage</code></li>
+<li><code>isEncrypting</code></li>
+<li><code>error</code></li>
+</ul>
+
+<p>
+The response also suggested that the main chat state should live inside the parent Chat component.
+</p>
+
+<blockquote>
+"Chat coordinates MessageList, Input, EncryptionBadge, and InfoPanel."
+</blockquote>
+
+<h5>Prompt Refinement</h5>
+
+<p>
+After reviewing the initial response, the prompt was refined to include:
+</p>
+
+<ul>
+<li>explicit requirements</li>
+<li>clear output formatting</li>
+<li>state responsibilities</li>
+<li>component ownership</li>
+<li>encryption-specific constraints</li>
+</ul>
+
+<h5>Refined Prompt</h5>
+
+<pre>
+You are designing the Chat Flow & State architecture for a secure messaging application built with Next.js.
+
+The application already contains:
+- encryptMessage()
+- decryptMessage()
+inside lib/crypto.js.
+
+Task:
+Identify the React states required for the secure messaging lifecycle.
+
+Requirements:
+- plaintext input handling
+- ciphertext storage
+- decrypted plaintext rendering
+- sender and recipient message flow
+- React state management
+- integration with encryption functions
+- support displaying encrypted ciphertext in the UI
+
+Instructions:
+- explain each state clearly
+- explain what data each state should store
+- explain which component should manage the state
+- keep the architecture minimal and suitable for the assignment scope
+- avoid unnecessary backend complexity
+- do not generate full application code yet
+</pre>
+
+<h5>Refined AI Response Summary</h5>
+
+<p>
+The refined response became significantly more detailed and structured.
+The AI proposed additional states such as:
+</p>
+
+<ul>
+<li><code>encryptedMessages</code></li>
+<li><code>decryptedMessages</code></li>
+<li><code>showCiphertext</code></li>
+<li><code>selectedRecipient</code></li>
+<li><code>currentSender</code></li>
+</ul>
+
+<p>
+The response also introduced a more detailed secure message lifecycle and clarified which components should manage each state.
+</p>
+
+<h5>Review and Simplification</h5>
+
+<p>
+Some suggested states were intentionally simplified because the assignment only required a minimal one-to-one secure messaging simulation.
+</p>
+
+<p>
+For example:
+</p>
+
+<ul>
+<li><code>selectedRecipient</code></li>
+<li><code>currentSender</code></li>
+</ul>
+
+<p>
+were considered unnecessary for the final assignment scope and were not fully implemented.
+</p>
+
+<blockquote>
+This review process demonstrated that AI-generated architecture suggestions were manually evaluated before implementation.
+</blockquote>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h4>Chain Link 2 — Send Message Lifecycle</h4>
+
+<p>
+The second chain focused on designing the complete send message lifecycle before generating implementation code.
+</p>
+
+<h5>Lifecycle Prompt</h5>
+
+<pre>
+Explain the complete send message flow after the user clicks the Send button.
+
+Requirements:
+- plaintext message input
+- calling encryptMessage()
+- ciphertext generation
+- storing encrypted messages in React state
+- decrypting ciphertext for recipient display
+- rendering both plaintext and ciphertext in the UI
+- React state updates
+- minimal one-to-one chat simulation only
+</pre>
+
+<h5>AI Response Summary</h5>
+
+<p>
+The AI generated a detailed step-by-step lifecycle including:
+</p>
+
+<ul>
+<li>reading plaintext from React state</li>
+<li>calling <code>encryptMessage()</code></li>
+<li>generating ciphertext</li>
+<li>storing encrypted messages</li>
+<li>decrypting ciphertext for recipient rendering</li>
+<li>updating the UI after state changes</li>
+</ul>
+
+<p>
+The response also introduced:
+</p>
+
+<pre>
+handleSendMessage()
+</pre>
+
+<p>
+as the main lifecycle controller for the send flow.
+</p>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h4>Chain Link 3 — Implementation Generation</h4>
+
+<p>
+After reviewing the architecture and lifecycle planning, Prompt Chaining proceeded into implementation generation.
+</p>
+
+<h5>Implementation Prompt</h5>
+
+<pre>
+Proceed with implementation.
+
+Using the previously designed React states and send message lifecycle, generate the implementation for the secure chat flow.
+</pre>
+
+<h5>Generated Result</h5>
+
+<p>
+Codex updated the React chat components and connected them to the encryption module.
+</p>
+
+<ul>
+<li>React state management was added.</li>
+<li><code>handleSendMessage()</code> was implemented.</li>
+<li><code>encryptMessage()</code> was integrated.</li>
+<li><code>decryptMessage()</code> was integrated.</li>
+<li>Ciphertext rendering was added to the UI.</li>
+<li>The input field was cleared after sending.</li>
+</ul>
+
+<p>
+The implementation preserved the original project structure and only updated the required files.
+</p>
+
+<h5>Validation</h5>
+
+<p>
+After implementation, Codex validated the generated code using:
+</p>
+
+<pre>
+npm run lint
+npm run build
+</pre>
+
+<p>
+Both commands completed successfully without major errors.
+</p>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h4>Chain Link 4 — Recipient Flow Enhancement</h4>
+
+<p>
+The final chain improved the visualization of the recipient-side decryption process.
+</p>
+
+<h5>Enhancement Prompt</h5>
+
+<pre>
+Improve the UI so the recipient-side decrypted message flow is clearly visible.
+</pre>
+
+<h5>Generated Enhancement</h5>
+
+<p>
+The UI was updated to visually separate:
+</p>
+
+<ul>
+<li>Original Plaintext</li>
+<li>Encrypted Ciphertext</li>
+<li>Recipient Decrypted Plaintext</li>
+</ul>
+
+<p>
+This made the secure messaging lifecycle much clearer during application demonstration.
+</p>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h4>Usefulness Evaluation</h4>
+
+<p>
+Prompt Chaining was highly effective during the Chat Flow & State phase because it prevented the AI from generating an overly complex application in a single step.
+</p>
+
+<p>
+The chained workflow allowed:
+</p>
+
+<ul>
+<li>incremental planning</li>
+<li>architecture review</li>
+<li>manual simplification</li>
+<li>controlled implementation</li>
+<li>iterative refinement</li>
+</ul>
+
+<p>
+Instead of blindly accepting AI-generated code, each stage was reviewed before proceeding to the next implementation step.
+</p>
+
+<blockquote>
+Prompt Chaining transformed the implementation process into a controlled engineering workflow:
+planning → refinement → lifecycle design → implementation → enhancement → validation.
+</blockquote>
+
+<hr style="margin:40px 0; opacity:0.2;">
+
+<h3>3. Few-shot Prompting</h3>
+
+<blockquote>
+This phase documents how Few-shot Prompting was used during the UI enhancement stage to transform the secure messaging prototype into a presentation-ready cyber-security dashboard.
+</blockquote>
+
+<h4>Definition</h4>
+
+<p>
+Few-shot Prompting is an AI prompting technique where the model is guided using examples, visual patterns, or expected output structures before generating results.
+</p>
+
+<p>
+Instead of requesting a generic user interface, the AI was given multiple UI reference patterns describing the expected appearance and layout of the secure messaging system.
+</p>
+
+<h4>Why Few-shot Prompting Was Used</h4>
+
+<ul>
+<li>To improve UI consistency.</li>
+<li>To guide the AI toward a cyber-security dashboard style.</li>
+<li>To visually separate plaintext and ciphertext sections.</li>
+<li>To improve presentation quality without changing encryption logic.</li>
+<li>To generate realistic secure communication screens.</li>
+</ul>
+
+<h4>Educational Resource</h4>
+
+<pre>
+https://www.promptingguide.ai/techniques/fewshot
+</pre>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h4>UI Reference Examples</h4>
+
+<p>
+The AI was guided using multiple example descriptions representing the desired visual structure of the application.
+</p>
+
+<p>
+The examples included:
+</p>
+
+<ul>
+<li>Cyber-security dashboard layout</li>
+<li>Dark neon interface</li>
+<li>Secure setup screen</li>
+<li>Encrypted message cards</li>
+<li>Encryption information panel</li>
+<li>Theme switching system</li>
+<li>Interactive encryption visualization</li>
+</ul>
+
+<p>
+The UI examples acted as visual guidance patterns rather than exact code instructions.
+</p>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h4>Few-shot Prompt</h4>
+
+<pre>
+We are now implementing the UI Design phase using Few-shot prompting.
+
+I want to enhance the existing secure messaging app UI without changing the core encryption logic.
+
+Current working features:
+- User can type and send messages
+- encryptMessage() works
+- decryptMessage() works
+- ciphertext is displayed
+- recipient decrypted plaintext is displayed
+- React chat flow already works
+
+Few-shot UI examples to follow:
+
+Example 1 — Setup Screen:
+- Dark cyber-security dashboard
+- App title: Secure Communication Lab
+- Subtitle: 3DES Encrypted Chat
+- About section explaining one-to-one encrypted messaging
+- Key features list
+- Sender name input
+- Receiver name input
+- Establish Secure Channel button
+- Encryption badge showing 3DES-CBC Active
+
+Example 2 — Chat Screen:
+- Secure Channel Active header
+- Sender and receiver names shown as Alice → Bob
+- Message cards showing:
+  - Original Plaintext
+  - Encrypted Ciphertext
+  - Recipient Decrypted Plaintext
+- Input box with “Encrypt & Send” button
+- Switch User button
+- Current user indicator
+
+Example 3 — Encryption Information Panel:
+- Button: Channel Info or View Encryption Details
+- Opens a panel/modal explaining:
+  - Algorithm: 3DES
+  - Mode: CBC
+  - IV usage
+  - PKCS7 padding
+  - Ciphertext visibility
+  - AI techniques used
+
+Example 4 — Theme Options:
+- Add theme options:
+  - Cyber Purple
+  - Neon Blue
+  - Matrix Green
+  - Solar Orange
+</pre>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h4>AI Response Summary</h4>
+
+<p>
+The AI interpreted the visual examples successfully and generated a significantly enhanced cyber-security themed interface.
+</p>
+
+<p>
+The generated UI included:
+</p>
+
+<ul>
+<li>Secure communication setup screen</li>
+<li>Sender and recipient identification</li>
+<li>Cyber-style message cards</li>
+<li>Encryption telemetry panel</li>
+<li>Theme system</li>
+<li>Interactive encryption details section</li>
+<li>Switch user functionality</li>
+<li>Glowing encryption indicators</li>
+</ul>
+
+<p>
+The generated interface preserved the original secure messaging architecture while improving visual presentation quality.
+</p>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h4>Generated UI Enhancements</h4>
+
+<p>
+Several new UI features were introduced during the Few-shot Prompting phase:
+</p>
+
+<ul>
+<li>Setup screen before entering the secure chat.</li>
+<li>Current user switching system.</li>
+<li>Expandable encryption information panel.</li>
+<li>Interactive theme customization.</li>
+<li>Cyber-security visual styling.</li>
+<li>Telemetry-inspired information sections.</li>
+<li>Improved message visualization.</li>
+</ul>
+
+<p>
+The interface was redesigned into a structured communication dashboard while maintaining the original encryption workflow.
+</p>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h4>Preserved Architecture</h4>
+
+<p>
+Although the UI changed significantly, the Few-shot phase intentionally preserved:
+</p>
+
+<ul>
+<li><code>crypto.js</code></li>
+<li>3DES encryption logic</li>
+<li>CBC mode configuration</li>
+<li>React state lifecycle</li>
+<li>handleSendMessage()</li>
+<li>encryptMessage()</li>
+<li>decryptMessage()</li>
+</ul>
+
+<p>
+This ensured that UI enhancement did not interfere with the underlying cryptographic functionality.
+</p>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h4>Usefulness Evaluation</h4>
+
+<p>
+Few-shot Prompting was highly effective during the UI phase because visual examples significantly improved the quality and consistency of the generated interface.
+</p>
+
+<p>
+The example-driven prompts helped the AI:
+</p>
+
+<ul>
+<li>follow a consistent cyber-security theme</li>
+<li>structure the interface more clearly</li>
+<li>improve user experience</li>
+<li>maintain educational encryption visualization</li>
+<li>preserve architectural consistency</li>
+</ul>
+
+<p>
+Instead of generating a generic chat application, the AI produced a specialized encrypted communication dashboard aligned with the assignment objectives.
+</p>
+
+<blockquote>
+Few-shot Prompting transformed the application from a basic secure messaging prototype into an interactive cyber-security presentation platform.
+</blockquote>
+</section>
+<div class="footer">
+
+HTML Documentation — Secure Messaging Application
+
+</div>
+
+</div>
+
+</body>
+</html>
