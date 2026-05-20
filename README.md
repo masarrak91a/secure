@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+README.md
+Secure Messaging Application — 3DES-CBC Encryption Demo
 
-## Getting Started
+This project is a secure messaging demonstration application built using React / Next.js and CryptoJS. The application demonstrates how plaintext messages are encrypted using the 3DES-CBC algorithm before being displayed and later decrypted back into readable plaintext.
 
-First, run the development server:
+The project was developed as part of the Software Testing and Quality Assurance course.
 
-```bash
+Features
+Send plaintext messages between users
+Encrypt messages using 3DES-CBC
+Display encrypted ciphertext inside the UI
+Decrypt ciphertext back into plaintext
+Display Base64 and Hexadecimal ciphertext
+CBC mode with random IV generation
+Compound Components React architecture
+Cybersecurity dashboard style interface
+Encryption telemetry visualization
+Theme switching support
+Technologies Used
+Next.js
+React
+CryptoJS
+JavaScript
+CSS
+Project Structure
+/components
+   /Chat
+      index.jsx
+      Message.jsx
+      MessageList.jsx
+      Input.jsx
+      EncryptionBadge.jsx
+      InfoPanel.jsx
+
+/lib
+   crypto.js
+Installation
+1. Clone the Repository
+git clone <repository-url>
+2. Open the Project Folder
+cd secure-messaging-app
+3. Install Dependencies
+npm install
+Environment Variables
+
+Create a .env.local file in the root directory:
+
+ENCRYPTION_KEY=your-secret-key
+Running the Project
+
+Start the development server:
+
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open:
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+http://localhost:3000
+Build Validation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+To verify that the project builds correctly:
 
-## Learn More
+npm run build
 
-To learn more about Next.js, take a look at the following resources:
+To run lint validation:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+npm run lint
+Encryption Workflow
+Plaintext Message
+↓
+3DES-CBC Encryption
+↓
+Ciphertext Generation
+↓
+Ciphertext Displayed in UI
+↓
+Decryption
+↓
+Readable Plaintext
+Educational Purpose Notice
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+This project is designed for educational and demonstration purposes.
 
-## Deploy on Vercel
+Although the project demonstrates real encryption using 3DES-CBC, some implementation decisions were simplified for classroom visualization and frontend demonstration.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Modern production systems typically use stronger algorithms such as AES together with secure backend key management.

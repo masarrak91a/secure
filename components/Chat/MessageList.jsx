@@ -25,6 +25,9 @@ export default function MessageList({
             key={message.id}
             message={message}
             ciphertext={encryptedMessage?.ciphertext || message.ciphertext}
+            hexCiphertext={
+              encryptedMessage?.hexCiphertext || message.hexCiphertext
+            }
             showCiphertext={showCiphertext}
           />
         );

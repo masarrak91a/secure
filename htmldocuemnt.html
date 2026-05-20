@@ -170,9 +170,8 @@ opacity:0.5;
 
 <a href="#ai">AI Prompt Engineering</a>
   
-<a class="coming">Testing</a>
+<a href="#testing">Testing</a>
 
-<a class="coming">Final Documentation</a>
 
 </nav>
 
@@ -1010,6 +1009,22 @@ Recovered Plaintext:
 <li>The original plaintext is restored for the recipient view.</li>
 </ul>
 
+<h3>Ciphertext Representations</h3>
+
+<p>
+The encrypted output is displayed using multiple encoding formats to improve educational visualization and cryptographic demonstration.
+</p>
+
+<ul>
+<li><strong>Base64 Ciphertext</strong> — compact and transferable encrypted representation.</li>
+<li><strong>Hexadecimal Ciphertext</strong> — raw unreadable hexadecimal encrypted representation.</li>
+</ul>
+
+<p>
+Both representations contain the same encrypted payload generated using 3DES-CBC encryption.
+Only the encoding format differs.
+</p>
+
 <blockquote>
 The final encryption workflow demonstrates a complete secure messaging lifecycle using 3DES-CBC encryption with reusable React-compatible utility functions.
 </blockquote>
@@ -1107,6 +1122,7 @@ This makes it easy to demonstrate that encryption and decryption are actually ha
   recipient: "Recipient",
   originalPlaintext: "hello world",
   ciphertext: "T+GS66z4pXA/nOFY8ebjZw==",
+  hexCiphertext: "6da2f98182a0195fb5d4f4fd8c0b6b94",
   iv: "...",
   decryptedPlaintext: "hello world",
   createdAt: string
@@ -1360,6 +1376,8 @@ The component displays:
 <li>Original plaintext</li>
 <li>Encrypted ciphertext</li>
 <li>Recipient decrypted plaintext</li>
+<li>Base64 ciphertext visualization</li>
+<li>Hexadecimal ciphertext visualization</li>
 </ul>
 
 <h4>Plaintext Section</h4>
@@ -2429,11 +2447,281 @@ The example-driven prompts helped the AI:
 <p>
 Instead of generating a generic chat application, the AI produced a specialized encrypted communication dashboard aligned with the assignment objectives.
 </p>
-
+<p>
+The final UI enhancement phase also introduced multiple ciphertext representations (Base64 and Hexadecimal) to improve encryption visualization during demonstrations.
+</p>
 <blockquote>
 Few-shot Prompting transformed the application from a basic secure messaging prototype into an interactive cyber-security presentation platform.
 </blockquote>
+
+<hr style="margin:40px 0; opacity:0.2;">
+
+<h3>4. ReAct Prompting</h3>
+
+<blockquote>
+This phase documents how ReAct Prompting was used during debugging and feature refinement to iteratively analyze issues, apply fixes, and validate the secure messaging workflow.
+</blockquote>
+
+<h4>Definition</h4>
+
+<p>
+ReAct Prompting is an AI prompting technique that combines reasoning and action.
+The AI first analyzes the problem, reasons about the likely cause, proposes a solution,
+and then proceeds with implementation and validation.
+</p>
+
+<p>
+Instead of requesting direct code generation only, the AI was guided through an iterative workflow:
+</p>
+
+<pre>
+Problem Observation
+↓
+Reasoning About The Cause
+↓
+Implementation Fix
+↓
+Validation & Verification
+</pre>
+
+<h4>Why ReAct Prompting Was Used</h4>
+
+<ul>
+<li>To debug UI rendering issues safely.</li>
+<li>To preserve the existing encryption workflow while extending functionality.</li>
+<li>To analyze React state synchronization problems.</li>
+<li>To validate that encryption and decryption still worked after UI changes.</li>
+<li>To iteratively refine the application without rebuilding the architecture.</li>
+</ul>
+
+<h4>Educational Resource</h4>
+
+<pre>
+https://www.promptingguide.ai/techniques/react
+</pre>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h4>Debugging Scenario — Ciphertext Visualization Enhancement</h4>
+
+<p>
+ReAct Prompting was used when expanding the encrypted message visualization system to support multiple ciphertext representations.
+</p>
+
+<p>
+The application originally displayed only Base64 ciphertext.
+Later, the UI was enhanced to also support hexadecimal ciphertext visualization for clearer cryptographic demonstration during presentations.
+</p>
+
+<h5>ReAct Prompt</h5>
+
+<pre>
+Analyze the current secure messaging flow before modifying the encryption display system.
+
+The application already supports:
+- 3DES-CBC encryption
+- Base64 ciphertext rendering
+- decryptMessage()
+- React message state
+- ciphertext visibility in the UI
+
+Task:
+Add hexadecimal ciphertext visualization without breaking:
+- existing Base64 rendering
+- decryptMessage()
+- IV handling
+- CBC mode
+- message lifecycle
+- React state flow
+
+First reason about:
+- where ciphertext is stored
+- how Message.jsx renders encrypted data
+- which components depend on the ciphertext structure
+
+Then proceed with implementation and validate that the secure messaging lifecycle still works correctly.
+</pre>
+
+<h5>AI Response Summary</h5>
+
+<p>
+The AI first analyzed the message lifecycle and identified that ciphertext rendering depended on the message object structure stored inside React state.
+</p>
+
+<p>
+The response explained that introducing hexadecimal ciphertext required extending the stored message object while preserving the original Base64 ciphertext used by the decryption workflow.
+</p>
+
+<p>
+The AI then generated updates for:
+</p>
+
+<ul>
+<li><code>encryptMessage()</code></li>
+<li>message state structure</li>
+<li><code>Message.jsx</code> ciphertext rendering</li>
+<li>UI visualization sections</li>
+</ul>
+
+<p>
+The implementation preserved:
+</p>
+
+<ul>
+<li>3DES-CBC encryption</li>
+<li>IV generation</li>
+<li>decryptMessage()</li>
+<li>React chat lifecycle</li>
+<li>Base64 ciphertext rendering</li>
+</ul>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h4>Validation</h4>
+
+<p>
+After implementation, the application was re-tested using:
+</p>
+
+<pre>
+npm run lint
+npm run build
+</pre>
+
+<p>
+The secure messaging workflow continued functioning correctly after the UI enhancement.
+Both Base64 and Hexadecimal ciphertext representations were rendered successfully inside the interface.
+</p>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h4>Usefulness Evaluation</h4>
+
+<p>
+ReAct Prompting was highly useful during debugging and refinement because it combined analysis, implementation, and validation inside a continuous iterative workflow.
+</p>
+
+<p>
+Instead of blindly modifying the application, the AI first reasoned about the existing architecture before applying changes.
+This reduced the risk of accidentally breaking the encryption lifecycle or React state flow.
+</p>
+
+<ul>
+<li>Improved debugging workflow</li>
+<li>Reduced architecture-breaking modifications</li>
+<li>Preserved encryption integrity</li>
+<li>Improved ciphertext visualization</li>
+<li>Supported iterative refinement</li>
+</ul>
+
+<blockquote>
+ReAct Prompting transformed debugging from direct trial-and-error into a structured engineering workflow:
+observation → reasoning → implementation → validation.
+</blockquote>
 </section>
+
+
+<section class="section" id="testing">
+
+<h2>Testing Approach</h2>
+
+<blockquote>
+This phase documents how the secure messaging application was tested and validated after completing the encryption workflow, React state integration, and UI enhancement stages.
+</blockquote>
+
+<h3>1. Manual Browser Testing</h3>
+
+<p>
+The application was manually tested inside the browser throughout the development process to verify the correctness of the secure messaging workflow, UI behavior, encryption lifecycle, and React component interactions.
+</p>
+
+<p>
+Testing focused on validating both functionality and user experience across the secure communication interface.
+</p>
+
+<h4>Tested Scenarios</h4>
+
+<ul>
+<li>Sending encrypted messages between users.</li>
+<li>Switching between sender and recipient users.</li>
+<li>Rendering plaintext, Base64 ciphertext, and hexadecimal ciphertext.</li>
+<li>Verifying decrypted plaintext after message transmission.</li>
+<li>Opening and closing encryption information panels.</li>
+<li>Changing between different UI themes.</li>
+<li>Testing repeated encryption requests.</li>
+</ul>
+
+<h4>Validation Results</h4>
+
+<ul>
+<li>Messages were successfully encrypted and decrypted.</li>
+<li>React state updated correctly after each message submission.</li>
+<li>Ciphertext rendering updated dynamically in the UI.</li>
+<li>Theme switching correctly changed visual variables without affecting functionality.</li>
+<li>All major interface components rendered correctly during interaction.</li>
+</ul>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h3>2. Encryption Verification</h3>
+
+<p>
+Several validation steps were performed to confirm that the application was performing real encryption using the 3DES-CBC algorithm.
+</p>
+
+<h4>Verification Process</h4>
+
+<ul>
+<li>The encrypted ciphertext displayed in the UI was visually different from the original plaintext.</li>
+<li>The decrypted plaintext matched the original message after decryption.</li>
+<li>Base64 ciphertext rendering was successfully displayed.</li>
+<li>Hexadecimal ciphertext rendering was successfully displayed.</li>
+<li>The encryption process used CBC mode together with a randomly generated Initialization Vector (IV).</li>
+<li>Repeated encryption of identical plaintext messages generated different ciphertext outputs due to IV randomization.</li>
+</ul>
+
+<h4>Observed Results</h4>
+
+<p>
+The encryption and decryption lifecycle functioned correctly throughout testing.
+The secure messaging workflow preserved message integrity while demonstrating encrypted payload visualization inside the interface.
+</p>
+
+<hr style="margin:30px 0; opacity:0.2;">
+
+<h3>3. Edge Case Testing</h3>
+
+<p>
+Additional edge-case testing was performed to evaluate the application's behavior under unusual or unexpected user input conditions.
+</p>
+
+<h4>Tested Edge Cases</h4>
+
+<ul>
+<li>Submitting empty messages.</li>
+<li>Sending very long plaintext messages.</li>
+<li>Sending messages with symbols and special characters.</li>
+<li>Repeated encryption of identical plaintext messages.</li>
+<li>Testing user switching during active message flow.</li>
+</ul>
+
+<h4>Results</h4>
+
+<ul>
+<li>Empty messages were safely prevented from being submitted.</li>
+<li>The application successfully encrypted long messages.</li>
+<li>Special characters were preserved correctly after encryption and decryption.</li>
+<li>Repeated encryption generated different ciphertext outputs because of IV randomization.</li>
+<li>User switching continued functioning correctly during repeated encryption operations.</li>
+</ul>
+
+<blockquote>
+The testing phase confirmed that the application maintained stable encryption behavior, consistent React state synchronization, and reliable UI rendering across both normal and edge-case scenarios.
+</blockquote>
+
+</section>
+
+
 <div class="footer">
 
 HTML Documentation — Secure Messaging Application

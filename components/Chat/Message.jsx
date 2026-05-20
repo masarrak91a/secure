@@ -1,4 +1,9 @@
-export default function Message({ message, ciphertext, showCiphertext }) {
+export default function Message({
+  message,
+  ciphertext,
+  hexCiphertext,
+  showCiphertext,
+}) {
   return (
     <article className="rounded-3xl border border-slate-800 bg-slate-900/80 p-4 shadow-[0_0_36px_var(--accent-soft)] sm:p-5">
       <div className="mb-4 flex flex-col gap-2 border-b border-slate-800 pb-4 sm:flex-row sm:items-center sm:justify-between">
@@ -37,6 +42,20 @@ export default function Message({ message, ciphertext, showCiphertext }) {
           <pre className="overflow-x-auto whitespace-pre-wrap break-all rounded-xl bg-black/40 p-3 font-mono text-xs leading-relaxed text-slate-100">
             <code>{ciphertext}</code>
           </pre>
+
+          {hexCiphertext ? (
+            <div className="mt-3">
+              <h2
+                className="mb-2 text-xs font-semibold uppercase tracking-[0.2em]"
+                style={{ color: "var(--accent-secondary)" }}
+              >
+                Hex Ciphertext
+              </h2>
+              <pre className="overflow-x-auto whitespace-pre-wrap break-all rounded-xl bg-black/40 p-3 font-mono text-xs leading-relaxed text-slate-100">
+                <code>{hexCiphertext}</code>
+              </pre>
+            </div>
+          ) : null}
         </section>
       ) : null}
 

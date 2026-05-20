@@ -88,6 +88,7 @@ export default function Chat() {
         sender: senderName.trim(),
         recipient: recipientName.trim(),
         ciphertext: encryptedPayload.ciphertext,
+        hexCiphertext: encryptedPayload.hexCiphertext,
         iv: encryptedPayload.iv,
         timestamp,
       };
